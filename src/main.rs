@@ -10,7 +10,7 @@ fn main() {
     // Handles the main game loop
     loop {
         // Handles choosing the difficulty
-        println!("Guess the number!");
+        println!("\nGuess the number!");
 
         println!("You have three modes to choose from (You have 10 attempts to guess the number in each difficulty):\n
             1) Easy (1-20)\n
@@ -30,7 +30,6 @@ fn main() {
             break;
         }
 
-
         let difficulty: u32 = match difficulty.trim().parse() {
             Ok(num) => num,
             Err(_) => {
@@ -43,7 +42,10 @@ fn main() {
             1 => 20,
             2 => 50,
             3 => 100,
-            _ => 0,
+            _ => {
+                println!("Please enter a valid difficulty!");
+                continue;
+            },
         };
 
         let secret_number = rand::thread_rng().gen_range(1..=max_guess);
@@ -101,13 +103,19 @@ fn main() {
 
                 match answer.trim() {
                     "y" => break,
-                    "n" => break,
+                    "n" => {
+                        has_quit = true;
+                        break;
+                    },
                     _ => continue,
                 }
             }
         }
-
-        break;
+        
+        // Quits the program if the user has decided they want to quit
+        if has_quit {
+            break;
+        }
     }
 }
 
